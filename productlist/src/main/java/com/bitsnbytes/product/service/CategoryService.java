@@ -7,6 +7,9 @@ import com.bitsnbytes.product.repository.CategoryRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -22,6 +25,19 @@ public class CategoryService {
         return CategoryMapper.CategoryEntityToDto(category);
     }
     // getAllCategories
+    public List<CategoryDTO> getAllCategories(){
+        return categoryRepository.findAll().stream().map(CategoryMapper::CategoryEntityToDto).toList();
+    }
     // getCategoryById
-    // deleteCategory
+    public CategoryDTO getCategoryById(Long Id){
+        Category category =  categoryRepository.findById(Id).orElseThrow(() -> new RuntimeException("Category not found"));
+        return CategoryMapper.CategoryEntityToDto(category);
+    }
+    // deleteCategoryById
+    public void deleteCategoryById(Long Id){
+        categoryRepository.deleteById(Id);
+    }
+
+
+
 }
